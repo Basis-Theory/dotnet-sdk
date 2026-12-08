@@ -296,14 +296,19 @@ public class TestClient
     }
 
     [Test]
-    [Ignore("Correlation ID is currently not supportedin RequestOptions")]
     public async Task ShouldSupportCorrelationId()
     {
-        var client = GetPrivateClient();
-        var options = new RequestOptions
-        {
-            // CorrelationId = Guid.NewGuid().ToString()
-        };
+        var client = new BasisTheory(
+            Environment.GetEnvironmentVariable("BT_MGT_API_KEY"),
+            correlationId: Guid.NewGuid().ToString(),
+            clientOptions: new ClientOptions
+            {
+                BaseUrl = Environment.GetEnvironmentVariable("BT_API_URL")!,
+            });
+
+        var tenant = await client.Tenants.Self.GetAsync();
+
+        Assert.That(tenant.Name, Is.EqualTo("SDK Integration Tests"));
     }
 
     [Test]
