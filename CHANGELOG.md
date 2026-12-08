@@ -1,3 +1,10 @@
+# [9.2.0](https://github.com/Basis-Theory/dotnet-sdk/compare/v9.1.1...v9.2.0) (2026-12-08)
+
+
+### Features
+
+* **ENG-15089:** expose decryption_failed on token extras in .NET SDK ([#158](https://github.com/Basis-Theory/dotnet-sdk/issues/158)) ([4a7ff50](https://github.com/Basis-Theory/dotnet-sdk/commit/4a7ff50bb410d84d63f030a58b97981acc354fe3))
+
 ## [9.1.1](https://github.com/Basis-Theory/dotnet-sdk/compare/v9.1.0...v9.1.1) (2026-11-19)
 
 
