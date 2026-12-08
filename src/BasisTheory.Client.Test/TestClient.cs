@@ -347,10 +347,11 @@ public class TestClient
     public async Task ShouldCreateAndUpdateToken()
     {
         var client = GetPrivateClient();
+        var data = "Sensitive Value " + Guid.NewGuid();
         var token = await client.Tokens.CreateAsync(new CreateTokenRequest
         {
             Type = "token",
-            Data = "Sensitive Value",
+            Data = data,
             Mask = "{{ data | reveal_last: 4 }}",
             Containers = ["/general/high/"],
             Metadata = new Dictionary<string, string?>
@@ -359,28 +360,60 @@ public class TestClient
             },
             SearchIndexes = ["{{ data }}", "{{ data | last4 }}"],
             FingerprintExpression = "{{ data }}",
-            DeduplicateToken = true,
+            DeduplicateToken = false,
             ExpiresAt = "8/26/2030 7:23:57 PM -07:00",
         });
         AssertIsGuid(token.Id);
 
-        var updatedToken = await client.Tokens.UpdateAsync(
-            token.Id,
-            new UpdateTokenRequest
-            {
-                Data = "Sensitive Value",
-                Mask = "{{ data | reveal_last: 4 }}",
-                Containers = ["/general/high/"],
-                Metadata = new Dictionary<string, string?>
+        try
+        {
+            var updatedToken = await client.Tokens.UpdateAsync(
+                token.Id,
+                new UpdateTokenRequest
                 {
-                    { "nonSensitiveField", "Non-Sensitive Value" }
-                },
-                SearchIndexes = ["{{ data }}", "{{ data | last4 }}"],
-                FingerprintExpression = "{{ data }}",
-                DeduplicateToken = true,
-            }
-        );
-        Assert.That(updatedToken.Id, Is.EqualTo(token.Id));
+                    Data = data,
+                    Mask = "{{ data | reveal_last: 4 }}",
+                    Containers = ["/general/high/"],
+                    Metadata = new Dictionary<string, string?>
+                    {
+                        { "nonSensitiveField", "Non-Sensitive Value" }
+                    },
+                    SearchIndexes = ["{{ data }}", "{{ data | last4 }}"],
+                    FingerprintExpression = "{{ data }}",
+                }
+            );
+            Assert.That(updatedToken.Id, Is.EqualTo(token.Id));
+        }
+        finally
+        {
+            await TryDelete(() => client.Tokens.DeleteAsync(token.Id));
+        }
+    }
+
+    [Test]
+    public async Task ShouldDeduplicateToken()
+    {
+        var client = GetPrivateClient();
+        var request = new CreateTokenRequest
+        {
+            Type = "token",
+            Data = "Sensitive Value " + Guid.NewGuid(),
+            FingerprintExpression = "{{ data }}",
+            DeduplicateToken = true,
+        };
+
+        var token = await client.Tokens.CreateAsync(request);
+        AssertIsGuid(token.Id);
+
+        try
+        {
+            var duplicate = await client.Tokens.CreateAsync(request);
+            Assert.That(duplicate.Id, Is.EqualTo(token.Id));
+        }
+        finally
+        {
+            await TryDelete(() => client.Tokens.DeleteAsync(token.Id));
+        }
     }
 
     [Test]
