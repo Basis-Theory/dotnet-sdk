@@ -26,6 +26,9 @@ public record TokenExtras : IJsonOnDeserialized
     [JsonPropertyName("decrypted_payload")]
     public bool? DecryptedPayload { get; set; }
 
+    [JsonPropertyName("decryption_failed")]
+    public bool? DecryptionFailed { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
