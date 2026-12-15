@@ -1,4 +1,5 @@
 using global::BasisTheory.Client;
+using global::BasisTheory.Client.Core;
 
 namespace BasisTheory.Client.ApplePay;
 
@@ -11,8 +12,14 @@ public partial interface IMerchantClient
         CancellationToken cancellationToken = default
     );
 
-    WithRawResponseTask DeleteAsync(
+    WithRawResponseTask<ApplePayMerchant> DeleteAsync(
         string id,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    Task<Pager<ApplePayMerchant>> ListAsync(
+        MerchantListRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

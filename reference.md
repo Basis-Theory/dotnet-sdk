@@ -4746,7 +4746,7 @@ await client.ApplePay.Merchant.GetAsync("id");
 </dl>
 </details>
 
-<details><summary><code>client.ApplePay.Merchant.<a href="/src/BasisTheory.Client/ApplePay/Merchant/MerchantClient.cs">DeleteAsync</a>(id) -> WithRawResponseTask</code></summary>
+<details><summary><code>client.ApplePay.Merchant.<a href="/src/BasisTheory.Client/ApplePay/Merchant/MerchantClient.cs">DeleteAsync</a>(id) -> WithRawResponseTask&lt;ApplePayMerchant&gt;</code></summary>
 <dl>
 <dd>
 
@@ -4775,6 +4775,46 @@ await client.ApplePay.Merchant.DeleteAsync("id");
 <dd>
 
 **id:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ApplePay.Merchant.<a href="/src/BasisTheory.Client/ApplePay/Merchant/MerchantClient.cs">ListAsync</a>(MerchantListRequest { ... }) -> Pager&lt;ApplePayMerchant&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.ApplePay.Merchant.ListAsync(new MerchantListRequest { Start = "start", Size = 1 });
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MerchantListRequest` 
     
 </dd>
 </dl>
@@ -4977,7 +5017,7 @@ await client.ApplePay.Domain.RegisterAllAsync(new ApplePayDomainRegistrationList
 </details>
 
 ## ApplePay Session
-<details><summary><code>client.ApplePay.Session.<a href="/src/BasisTheory.Client/ApplePay/Session/SessionClient.cs">CreateAsync</a>(ApplePaySessionRequest { ... }) -> WithRawResponseTask&lt;string&gt;</code></summary>
+<details><summary><code>client.ApplePay.Session.<a href="/src/BasisTheory.Client/ApplePay/Session/SessionClient.cs">CreateAsync</a>(ApplePaySessionRequest { ... }) -> WithRawResponseTask&lt;object&gt;</code></summary>
 <dl>
 <dd>
 
@@ -5066,7 +5106,7 @@ await client.ApplePay.Merchant.Certificates.GetAsync("merchantId", "id");
 </dl>
 </details>
 
-<details><summary><code>client.ApplePay.Merchant.Certificates.<a href="/src/BasisTheory.Client/ApplePay/Merchant/Certificates/CertificatesClient.cs">DeleteAsync</a>(merchantId, id) -> WithRawResponseTask</code></summary>
+<details><summary><code>client.ApplePay.Merchant.Certificates.<a href="/src/BasisTheory.Client/ApplePay/Merchant/Certificates/CertificatesClient.cs">DeleteAsync</a>(merchantId, id) -> WithRawResponseTask&lt;ApplePayMerchantCertificates&gt;</code></summary>
 <dl>
 <dd>
 
@@ -5103,6 +5143,57 @@ await client.ApplePay.Merchant.Certificates.DeleteAsync("merchantId", "id");
 <dd>
 
 **id:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ApplePay.Merchant.Certificates.<a href="/src/BasisTheory.Client/ApplePay/Merchant/Certificates/CertificatesClient.cs">ListAsync</a>(merchantId, CertificatesListRequest { ... }) -> Pager&lt;ApplePayMerchantCertificates&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.ApplePay.Merchant.Certificates.ListAsync(
+    "merchantId",
+    new CertificatesListRequest { Start = "start", Size = 1 }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**merchantId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CertificatesListRequest` 
     
 </dd>
 </dl>
@@ -5251,7 +5342,7 @@ await client.GooglePay.Merchant.GetAsync("id");
 </dl>
 </details>
 
-<details><summary><code>client.GooglePay.Merchant.<a href="/src/BasisTheory.Client/GooglePay/Merchant/MerchantClient.cs">DeleteAsync</a>(id) -> WithRawResponseTask</code></summary>
+<details><summary><code>client.GooglePay.Merchant.<a href="/src/BasisTheory.Client/GooglePay/Merchant/MerchantClient.cs">DeleteAsync</a>(id) -> WithRawResponseTask&lt;GooglePayMerchant&gt;</code></summary>
 <dl>
 <dd>
 
@@ -5380,7 +5471,7 @@ await client.GooglePay.Merchant.Certificates.GetAsync("merchantId", "id");
 </dl>
 </details>
 
-<details><summary><code>client.GooglePay.Merchant.Certificates.<a href="/src/BasisTheory.Client/GooglePay/Merchant/Certificates/CertificatesClient.cs">DeleteAsync</a>(merchantId, id) -> WithRawResponseTask</code></summary>
+<details><summary><code>client.GooglePay.Merchant.Certificates.<a href="/src/BasisTheory.Client/GooglePay/Merchant/Certificates/CertificatesClient.cs">DeleteAsync</a>(merchantId, id) -> WithRawResponseTask&lt;GooglePayMerchantCertificates&gt;</code></summary>
 <dl>
 <dd>
 

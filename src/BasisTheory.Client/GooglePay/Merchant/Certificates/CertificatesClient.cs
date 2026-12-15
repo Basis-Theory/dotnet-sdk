@@ -143,7 +143,7 @@ public partial class CertificatesClient : ICertificatesClient
         }
     }
 
-    private async Task<RawResponse> DeleteAsyncCore(
+    private async Task<WithRawResponse<GooglePayMerchantCertificates>> DeleteAsyncCore(
         string merchantId,
         string id,
         RequestOptions? options = null,
@@ -174,12 +174,40 @@ public partial class CertificatesClient : ICertificatesClient
             .ConfigureAwait(false);
         if (response.StatusCode is >= 200 and < 400)
         {
-            return new global::BasisTheory.Client.RawResponse()
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
             {
-                StatusCode = response.Raw.StatusCode,
-                Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
-                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-            };
+                var responseData = JsonUtils.Deserialize<GooglePayMerchantCertificates>(
+                    responseBody
+                )!;
+                return new WithRawResponse<GooglePayMerchantCertificates>()
+                {
+                    Data = responseData,
+                    RawResponse = new global::BasisTheory.Client.RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    },
+                };
+            }
+            catch (JsonException e)
+            {
+                throw new BasisTheoryApiException(
+                    "Failed to deserialize response",
+                    response.StatusCode,
+                    responseBody,
+                    e,
+                    rawResponse: new global::BasisTheory.Client.RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    }
+                );
+            }
         }
         {
             var responseBody = await response
@@ -356,6 +384,30 @@ public partial class CertificatesClient : ICertificatesClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
+                    case 409:
+                        throw new ConflictError(
+                            JsonUtils.Deserialize<ProblemDetails>(responseBody),
+                            rawResponse: new global::BasisTheory.Client.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
+                    case 422:
+                        throw new UnprocessableEntityError(
+                            JsonUtils.Deserialize<ProblemDetails>(responseBody),
+                            rawResponse: new global::BasisTheory.Client.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
                 }
             }
             catch (JsonException)
@@ -394,14 +446,16 @@ public partial class CertificatesClient : ICertificatesClient
     /// <example><code>
     /// await client.GooglePay.Merchant.Certificates.DeleteAsync("merchantId", "id");
     /// </code></example>
-    public WithRawResponseTask DeleteAsync(
+    public WithRawResponseTask<GooglePayMerchantCertificates> DeleteAsync(
         string merchantId,
         string id,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask(DeleteAsyncCore(merchantId, id, options, cancellationToken));
+        return new WithRawResponseTask<GooglePayMerchantCertificates>(
+            DeleteAsyncCore(merchantId, id, options, cancellationToken)
+        );
     }
 
     /// <example><code>

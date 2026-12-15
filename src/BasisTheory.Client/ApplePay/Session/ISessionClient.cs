@@ -4,7 +4,7 @@ namespace BasisTheory.Client.ApplePay;
 
 public partial interface ISessionClient
 {
-    WithRawResponseTask<string> CreateAsync(
+    WithRawResponseTask<object> CreateAsync(
         ApplePaySessionRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default

@@ -11,7 +11,7 @@ public partial interface IMerchantClient
         CancellationToken cancellationToken = default
     );
 
-    WithRawResponseTask DeleteAsync(
+    WithRawResponseTask<GooglePayMerchant> DeleteAsync(
         string id,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
