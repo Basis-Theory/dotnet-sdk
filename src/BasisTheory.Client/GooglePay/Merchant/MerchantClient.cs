@@ -144,7 +144,7 @@ public partial class MerchantClient : IMerchantClient
         }
     }
 
-    private async Task<RawResponse> DeleteAsyncCore(
+    private async Task<WithRawResponse<GooglePayMerchant>> DeleteAsyncCore(
         string id,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -173,12 +173,38 @@ public partial class MerchantClient : IMerchantClient
             .ConfigureAwait(false);
         if (response.StatusCode is >= 200 and < 400)
         {
-            return new global::BasisTheory.Client.RawResponse()
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
             {
-                StatusCode = response.Raw.StatusCode,
-                Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
-                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-            };
+                var responseData = JsonUtils.Deserialize<GooglePayMerchant>(responseBody)!;
+                return new WithRawResponse<GooglePayMerchant>()
+                {
+                    Data = responseData,
+                    RawResponse = new global::BasisTheory.Client.RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    },
+                };
+            }
+            catch (JsonException e)
+            {
+                throw new BasisTheoryApiException(
+                    "Failed to deserialize response",
+                    response.StatusCode,
+                    responseBody,
+                    e,
+                    rawResponse: new global::BasisTheory.Client.RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    }
+                );
+            }
         }
         {
             var responseBody = await response
@@ -374,13 +400,15 @@ public partial class MerchantClient : IMerchantClient
     /// <example><code>
     /// await client.GooglePay.Merchant.DeleteAsync("id");
     /// </code></example>
-    public WithRawResponseTask DeleteAsync(
+    public WithRawResponseTask<GooglePayMerchant> DeleteAsync(
         string id,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask(DeleteAsyncCore(id, options, cancellationToken));
+        return new WithRawResponseTask<GooglePayMerchant>(
+            DeleteAsyncCore(id, options, cancellationToken)
+        );
     }
 
     /// <example><code>

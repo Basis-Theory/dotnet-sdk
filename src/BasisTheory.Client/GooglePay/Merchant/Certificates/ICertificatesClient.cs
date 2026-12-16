@@ -11,7 +11,7 @@ public partial interface ICertificatesClient
         CancellationToken cancellationToken = default
     );
 
-    WithRawResponseTask DeleteAsync(
+    WithRawResponseTask<GooglePayMerchantCertificates> DeleteAsync(
         string merchantId,
         string id,
         RequestOptions? options = null,

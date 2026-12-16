@@ -13,7 +13,7 @@ public partial class SessionClient : ISessionClient
         _client = client;
     }
 
-    private async Task<WithRawResponse<string>> CreateAsyncCore(
+    private async Task<WithRawResponse<object>> CreateAsyncCore(
         ApplePaySessionRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -46,8 +46,8 @@ public partial class SessionClient : ISessionClient
                 .ConfigureAwait(false);
             try
             {
-                var responseData = JsonUtils.Deserialize<string>(responseBody)!;
-                return new WithRawResponse<string>()
+                var responseData = JsonUtils.Deserialize<object>(responseBody)!;
+                return new WithRawResponse<object>()
                 {
                     Data = responseData,
                     RawResponse = new global::BasisTheory.Client.RawResponse()
@@ -130,6 +130,18 @@ public partial class SessionClient : ISessionClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
+                    case 503:
+                        throw new ServiceUnavailableError(
+                            JsonUtils.Deserialize<ProblemDetails>(responseBody),
+                            rawResponse: new global::BasisTheory.Client.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
                 }
             }
             catch (JsonException)
@@ -153,13 +165,13 @@ public partial class SessionClient : ISessionClient
     /// <example><code>
     /// await client.ApplePay.Session.CreateAsync(new ApplePaySessionRequest());
     /// </code></example>
-    public WithRawResponseTask<string> CreateAsync(
+    public WithRawResponseTask<object> CreateAsync(
         ApplePaySessionRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask<string>(
+        return new WithRawResponseTask<object>(
             CreateAsyncCore(request, options, cancellationToken)
         );
     }
