@@ -1,3 +1,16 @@
+# [10.0.0](https://github.com/Basis-Theory/dotnet-sdk/compare/v9.2.0...v10.0.0) (2026-12-16)
+
+
+* feat(ENG-15070)!: fix Apple Pay and Google Pay response mismatches ([#160](https://github.com/Basis-Theory/dotnet-sdk/issues/160)) ([25816dc](https://github.com/Basis-Theory/dotnet-sdk/commit/25816dca43b58bcc0eaa2dfd3766c006ff238791))
+
+
+### BREAKING CHANGES
+
+* the four Apple Pay and Google Pay merchant and certificate DeleteAsync methods now
+return WithRawResponseTask<T> with the deleted merchant or certificate instead of
+WithRawResponseTask, and ApplePay.Session.CreateAsync now returns object instead of
+string.
+
 # [9.2.0](https://github.com/Basis-Theory/dotnet-sdk/compare/v9.1.1...v9.2.0) (2026-12-08)
 
 
