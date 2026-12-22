@@ -78,5 +78,11 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-csharp-sdk: 2.69.2
-current_generation: d6a81735b256761013299d672132a776a735645f
+  - commit_sha: a3dd04fe31bf8de4c2531c3acd21886167160066
+    tree_hash: d7bd708da1d2563b52591b64c2a159ecf2a16268
+    timestamp: 2026-12-22T23:11:19.076Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.69.2
+current_generation: a3dd04fe31bf8de4c2531c3acd21886167160066
 patches: []
