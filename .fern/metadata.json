@@ -12,7 +12,7 @@
     "simplify-object-dictionaries": true,
     "use-discriminated-unions": false
   },
-  "originGitCommit": "9304a4c2641798ed4c027825b298518de9d95876",
+  "originGitCommit": "3e4bcb6f9a90c16c95a817e2d122e8e5976b2628",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "requestedVersion": "0.0.1",
