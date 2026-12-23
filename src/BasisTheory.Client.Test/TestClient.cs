@@ -320,10 +320,32 @@ public class TestClient
             IdempotencyKey = Guid.NewGuid().ToString(),
         };
 
-        var firstTokenId = await CreateToken(client, "6011000990139424", options);
-        var secondTokenId = await CreateToken(client, "4242424242424242", options);
+        var tokenIds = new HashSet<string>();
 
-        Assert.That(secondTokenId, Is.EqualTo(firstTokenId));
+        async Task<string> CreateAndTrackToken(string cardNumber)
+        {
+            var tokenId = await CreateToken(client, cardNumber, options);
+            Assert.That(tokenId, Is.Not.Null.And.Not.Empty);
+            tokenIds.Add(tokenId!);
+            return tokenId!;
+        }
+
+        try
+        {
+            const string cardNumber = "6011000990139424";
+            var firstTokenId = await CreateAndTrackToken(cardNumber);
+            var replayedTokenId = await CreateAndTrackToken(cardNumber);
+            Assert.That(replayedTokenId, Is.EqualTo(firstTokenId));
+
+            var error = Assert.ThrowsAsync<ConflictError>(() => CreateAndTrackToken("4242424242424242"));
+            Assert.That(error!.StatusCode, Is.EqualTo(409));
+            Assert.That(error.Body.Title, Is.EqualTo("Idempotency Key Reuse"));
+        }
+        finally
+        {
+            foreach (var tokenId in tokenIds)
+                await TryDelete(() => client.Tokens.DeleteAsync(tokenId));
+        }
     }
 
     [Test]
