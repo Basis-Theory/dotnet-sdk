@@ -42,6 +42,9 @@ public record UpdateProxyRequest
     [JsonPropertyName("unauthenticated_ip_allowlist")]
     public IEnumerable<IpAllowlistEntry>? UnauthenticatedIpAllowlist { get; set; }
 
+    /// <summary>
+    /// When true, expressions in the request body and request headers are forwarded as literal text. When omitted, a Proxy that changes to require_auth false gets true, a Proxy that already has require_auth false keeps its current value, and any other Proxy gets false.
+    /// </summary>
     [JsonPropertyName("disable_detokenization")]
     public bool? DisableDetokenization { get; set; }
 
