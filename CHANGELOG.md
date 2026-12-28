@@ -1,3 +1,5 @@
+## [10.1.1](https://github.com/Basis-Theory/dotnet-sdk/compare/v10.1.0...v10.1.1) (2026-12-28)
+
 # [10.1.0](https://github.com/Basis-Theory/dotnet-sdk/compare/v10.0.0...v10.1.0) (2026-12-28)
 
 
