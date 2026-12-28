@@ -39,6 +39,9 @@ public record UpdateProxyRequest
     [JsonPropertyName("require_auth")]
     public bool? RequireAuth { get; set; }
 
+    [JsonPropertyName("unauthenticated_ip_allowlist")]
+    public IEnumerable<IpAllowlistEntry>? UnauthenticatedIpAllowlist { get; set; }
+
     [JsonPropertyName("disable_detokenization")]
     public bool? DisableDetokenization { get; set; }
 

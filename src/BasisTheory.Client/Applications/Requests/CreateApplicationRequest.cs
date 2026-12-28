@@ -18,6 +18,9 @@ public record CreateApplicationRequest
     [JsonPropertyName("rules")]
     public IEnumerable<AccessRule>? Rules { get; set; }
 
+    [JsonPropertyName("ip_allowlist")]
+    public IEnumerable<IpAllowlistEntry>? IpAllowlist { get; set; }
+
     [JsonPropertyName("create_key")]
     public bool? CreateKey { get; set; }
 
