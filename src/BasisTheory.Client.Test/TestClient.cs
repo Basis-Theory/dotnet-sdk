@@ -321,7 +321,8 @@ public class TestClient
         };
 
         var firstTokenId = await CreateToken(client, "6011000990139424", options);
-        var secondTokenId = await CreateToken(client, "4242424242424242", options);
+        await Task.Delay(TimeSpan.FromSeconds(2)); // Vault can return success before the response is ready to replay. Remove with ENG-16157.
+        var secondTokenId = await CreateToken(client, "6011000990139424", options);
 
         Assert.That(secondTokenId, Is.EqualTo(firstTokenId));
     }
