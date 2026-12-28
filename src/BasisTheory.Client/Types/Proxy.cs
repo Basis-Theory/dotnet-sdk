@@ -38,6 +38,9 @@ public record Proxy : IJsonOnDeserialized
     [JsonPropertyName("require_auth")]
     public bool? RequireAuth { get; set; }
 
+    [JsonPropertyName("unauthenticated_ip_allowlist")]
+    public IEnumerable<IpAllowlistEntry>? UnauthenticatedIpAllowlist { get; set; }
+
     [JsonPropertyName("request_transform")]
     public ProxyTransform? RequestTransform { get; set; }
 

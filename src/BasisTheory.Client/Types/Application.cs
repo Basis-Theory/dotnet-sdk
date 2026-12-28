@@ -47,6 +47,9 @@ public record Application : IJsonOnDeserialized
     [JsonPropertyName("rules")]
     public IEnumerable<AccessRule>? Rules { get; set; }
 
+    [JsonPropertyName("ip_allowlist")]
+    public IEnumerable<IpAllowlistEntry>? IpAllowlist { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
