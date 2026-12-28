@@ -65,6 +65,9 @@ public record Proxy : IJsonOnDeserialized
     [JsonPropertyName("timeout")]
     public int? Timeout { get; set; }
 
+    /// <summary>
+    /// When true, expressions in the request body and request headers are forwarded as literal text.
+    /// </summary>
     [JsonPropertyName("disable_detokenization")]
     public bool? DisableDetokenization { get; set; }
 
