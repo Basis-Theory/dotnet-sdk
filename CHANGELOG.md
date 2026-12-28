@@ -1,3 +1,10 @@
+# [10.1.0](https://github.com/Basis-Theory/dotnet-sdk/compare/v10.0.0...v10.1.0) (2026-12-28)
+
+
+### Features
+
+* **ENG-15434:** add IP allowlists for Proxies and Applications in .NET SDK ([#162](https://github.com/Basis-Theory/dotnet-sdk/issues/162)) ([070ab50](https://github.com/Basis-Theory/dotnet-sdk/commit/070ab500020f90c70c217bd0d38ab541283a6e4a))
+
 # [10.0.0](https://github.com/Basis-Theory/dotnet-sdk/compare/v9.2.0...v10.0.0) (2026-12-16)
 
 
